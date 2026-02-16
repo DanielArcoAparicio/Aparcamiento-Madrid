@@ -1,0 +1,41 @@
+services:
+  osrm:
+    image: osrm/osrm-backend:latest
+    container_name: muxed_osrm
+    restart: unless-stopped
+    command: osrm-routed --algorithm mld /data/car/madrid-latest.osrm
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data/osrm/car:/data/car
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:5000/nearest/v1/driving/-3.7038,40.4168 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    networks:
+      - muxed_net
+
+  osrm-foot:
+    image: osrm/osrm-backend:latest
+    container_name: muxed_osrm_foot
+    restart: unless-stopped
+    command: osrm-routed --algorithm mld --port 5001 /data/foot/madrid-latest.osrm
+    ports:
+      - "5001:5001"
+    volumes:
+      - ./data/osrm/foot:/data/foot
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:5001/nearest/v1/foot/-3.7038,40.4168 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    networks:
+      - muxed_net
+
+networks:
+  muxed_net:
+    external: true
+    name: muxedroutes_muxed_net

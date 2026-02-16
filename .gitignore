@@ -1,0 +1,33 @@
+# Environment
+.env
+!.env.example
+
+# Data
+data/raw/*
+data/processed/*
+data/osrm/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/osrm/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+
+# IDE
+.vscode/
+.idea/
+
+# Docker
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

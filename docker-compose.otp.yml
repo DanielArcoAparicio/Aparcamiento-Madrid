@@ -1,0 +1,25 @@
+services:
+  otp:
+    image: opentripplanner/opentripplanner:latest
+    container_name: muxed_otp
+    restart: unless-stopped
+    environment:
+      JAVA_TOOL_OPTIONS: '-Xmx4g'
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data/otp:/var/opentripplanner
+    command: --load --serve
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:8080/otp/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    networks:
+      - muxed_net
+
+networks:
+  muxed_net:
+    external: true
+    name: muxedroutes_muxed_net
